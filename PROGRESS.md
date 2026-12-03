@@ -173,3 +173,11 @@
 - Regresioni i Javës 12 u kontrollua para dhe pas me kërkesën fiktive ekzistuese 18. Leximet kthyen 200, tentativat e gabuara 401/400/403 dhe përsëritja e pranimit 200. Gjendja në Neon mbeti `accepted`, 1 vend dhe 1 njoftim. Të dy ekranet e autentikuara e shfaqën gjendjen.
 - `npm test`: 57/57. TypeScript, lint dhe build: PASS. Serveri dev në `0.0.0.0:3000` ktheu 200 për listën dhe detajet në localhost dhe Wi-Fi `10.54.7.18`. Telefoni fizik dhe demonstrimi me kolegun mbeten për verifikim manual.
 - `java-13.md` përmban tri provat dhe krahasimin e matjeve. Pas verifikimit të versionit në GitHub, hapi i radhës është dorëzimi manual.
+
+# Java 14 — Testimi përfundimtar dhe publikimi
+
+- Fillimi: `main` e pastër në `44dbb96`, identike me `origin/main`. U kontrolluan udhëzimet dhe modeli zyrtar, skema dhe autentikimi ekzistues, GitHub dhe projekti Vercel `rideshare-mobile`.
+- Testi ekzistues tani fillon pa kërkesë dhe verifikon dërgimin nga udhëtari para pranimit. U ripërdorën provat me zero vende, me mungesë lejeje dhe me pranime paralele. `npm test`: 57/57. Lint, TypeScript dhe build kaluan. U verifikua edhe `npm ci` në një dosje të izoluar.
+- Demoja ekzistuese jepte `500` në rrugët e NextAuth. Log-et Vercel treguan `NO_SECRET`. U shtuan privatisht variablat e autentikimit vetëm në Production. Deploy-i me konfigurimin e ri kaloi në READY dhe faqet e detajeve, lista dhe rrugët e NextAuth kthyen `200`.
+- Provat lokale dhe ato publike kaluan për dërgim/pranim, mungesë vendesh dhe autorizim. Në domenin publik u verifikuan ekranet mobile në 320, 375 dhe 390 px, vendtakimi dhe GPS i emuluar, përgjigjja nga cache-i pas ndërprerjes së kërkesës së rrjetit, preferimi pas rifreskimit dhe njoftimi 1 → 0. Të dhënat fiktive u pastruan.
+- README dhe `java-14.md` përfshijnë nisjen, testet, rezultatet dhe adresën HTTPS. OAuth u testua deri te ridrejtimi në GitHub. Kthimi interaktiv dhe regjistrimi i callback-ut në GitHub OAuth App mbeten për verifikim, pasi qasja e kontrolluar te Chrome u refuzua. Telefoni fizik dhe kolegu mbeten prova manuale.
