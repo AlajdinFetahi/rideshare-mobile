@@ -164,3 +164,12 @@
 - `npm test`: 57/57. Lint, TypeScript dhe build kaluan. Skripti fillimisht u refuzua nga lint-i për importet CommonJS. U kalua në ESM dhe lint-i e provat reale u ekzekutuan përsëri me sukses.
 - Serveri dev dëgjon në `0.0.0.0:3000`. Laptopi mori `200` përmes localhost dhe Wi-Fi `10.54.7.18`. Telefoni fizik, OAuth interaktiv, demonstrimi me kolegun dhe feedback-u zyrtar mbeten për verifikim manual.
 - Raporti `java-12.md` plotëson modelin zyrtar me rezultatet dhe ID-të fiktive. SHA-ja dhe verifikimi i versionit në GitHub jepen në raportin përfundimtar të punës. Pas push-it, dorëzimi te profesori bëhet manualisht.
+
+# Java 13 — Përdorshmëria dhe matjet mobile
+
+- Fillimi: `main` e pastër në `bbc1563`, identike me `origin/main`. U lexuan ushtrimet dhe modeli zyrtar. U matën lista dhe detajet fillimisht me build-in production, para ndryshimit.
+- Një rregull në `globals.css` rriti lartësinë e lidhjeve të navigimit nga 21 në 44 px. U përsëritën nga tri matje për faqe në 320, 375 dhe 390 px, me të njëjtin konfigurim dhe të njëjtën përmbajtje. CLS ishte 0 para dhe pas. Matjet dhe katër pamjet janë në `%TEMP%/rideshare-week13/`.
+- Edge konfirmoi 3/3 prova të prekjes dhe formularit, pa tejkalim horizontal dhe me zmadhim 1. Kaluan edhe 16 hapa fokusi me Tab/Shift+Tab dhe aktivizimi me Enter/Space.
+- Regresioni i Javës 12 u kontrollua para dhe pas me kërkesën fiktive ekzistuese 18. Leximet kthyen 200, tentativat e gabuara 401/400/403 dhe përsëritja e pranimit 200. Gjendja në Neon mbeti `accepted`, 1 vend dhe 1 njoftim. Të dy ekranet e autentikuara e shfaqën gjendjen.
+- `npm test`: 57/57. TypeScript, lint dhe build: PASS. Serveri dev në `0.0.0.0:3000` ktheu 200 për listën dhe detajet në localhost dhe Wi-Fi `10.54.7.18`. Telefoni fizik dhe demonstrimi me kolegun mbeten për verifikim manual.
+- `java-13.md` përmban tri provat dhe krahasimin e matjeve. Pas verifikimit të versionit në GitHub, hapi i radhës është dorëzimi manual.

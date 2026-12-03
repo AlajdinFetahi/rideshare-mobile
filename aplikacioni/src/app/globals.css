@@ -34,6 +34,13 @@ a {
   color: var(--focus);
 }
 
+main > a,
+aside > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .notifications {
   max-width: 720px;
   margin: auto;
