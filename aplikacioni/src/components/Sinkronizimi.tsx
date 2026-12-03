@@ -22,7 +22,7 @@ export function Sinkronizimi({ initialRide }: { initialRide: Udhetim }) {
     mounted.current = true;
     let reading: AbortController | null = null;
     const refresh = async () => {
-      if (reading || mutating.current) return;
+      if ((reading && !reading.signal.aborted) || mutating.current) return;
       const controller = new AbortController();
       reading = controller;
       active.current = controller;
@@ -83,7 +83,8 @@ export function Sinkronizimi({ initialRide }: { initialRide: Udhetim }) {
       const result = await response.json();
       if (!mounted.current) return;
       if (!response.ok) {
-        setMessage(result.error);
+        if (response.status === 401) setLoginRequired(true);
+        setMessage(result.error ?? "Veprimi nuk u konfirmua. Provo përsëri.");
       } else {
         setMessage(requestId ? "Pranimi u ruajt" : "Kërkesa u dërgua");
       }
@@ -97,8 +98,8 @@ export function Sinkronizimi({ initialRide }: { initialRide: Udhetim }) {
       mutating.current = false;
       if (active.current === controller) active.current = null;
       if (mounted.current) {
-        setBusy(false);
         await read.current();
+        if (mounted.current) setBusy(false);
       }
     }
   }

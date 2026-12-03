@@ -155,3 +155,12 @@
 - Dev server në proces të veçantë me komandën e kërkuar, listener `0.0.0.0:3000`; localhost dhe IP reale Wi-Fi `10.63.6.106` kthyen HTTP 200. Hapja e autentikuar e njoftimeve/kërkesës përmes IP-së LAN në laptop: PASS.
 - `java-11.md` në rrënjë u plotësua sipas modelit zyrtar, pa placeholder. Kufij: OAuth interaktiv me dy llogari reale, telefon fizik, kolegu dhe feedback-u i botit NOT VERIFIED; cold-start offline nuk ruan historinë personale jashtë memories. Nuk u krijua Issue.
 - Hapi vijues: kontrolli final i diff-it dhe skedarëve të përzgjedhur, commit-i i kërkuar dhe push normal në origin/main, pastaj krahasimi i SHA-së dhe kontrolli i skedarëve në GitHub.
+
+# Java 12 — Një vend, një pranim i sigurt
+
+- Fillimi: `main` e pastër në `bce83ae`, e njëjtë me `origin/main`. U lexuan udhëzimet, modeli dhe gjashtë pamjet e profesorit. U ruajt rruga e Javës 10, polling-u dhe njoftimet e Javës 11.
+- U forcua validimi i intervalit pozitiv `BIGINT`, trajtimi i JSON-it të pavlefshëm dhe përgjigjet e serverit. `schema-java12.sql` u aplikua në Neon. U verifikua kufizimi ekzistues `CHECK (vende >= 0)`.
+- Provat reale me Neon dhe Edge kaluan. Kërkesa `33` kaloi 2 → 1 me `200`; përsëritja ktheu `200` pa zbritje ose njoftim tjetër. Kërkesa `34` ruajti `pending` dhe 2 vende pas refuzimeve dhe kontrollit të rollback-ut. Çiftet `35/36` dhe `38/37` dhanë nga një `200` dhe një `409`, me dy thirrje të mbivendosura të vëzhguara në Neon. U verifikua polling-u në të dy ekranet dhe u pastruan të dhënat fiktive.
+- `npm test`: 57/57. Lint, TypeScript dhe build kaluan. Skripti fillimisht u refuzua nga lint-i për importet CommonJS. U kalua në ESM dhe lint-i e provat reale u ekzekutuan përsëri me sukses.
+- Serveri dev dëgjon në `0.0.0.0:3000`. Laptopi mori `200` përmes localhost dhe Wi-Fi `10.54.7.18`. Telefoni fizik, OAuth interaktiv, demonstrimi me kolegun dhe feedback-u zyrtar mbeten për verifikim manual.
+- Raporti `java-12.md` plotëson modelin zyrtar me rezultatet dhe ID-të fiktive. SHA-ja dhe verifikimi i versionit në GitHub jepen në raportin përfundimtar të punës. Pas push-it, dorëzimi te profesori bëhet manualisht.
